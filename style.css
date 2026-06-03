@@ -1,0 +1,584 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body{
+    background: linear-gradient(black, #38073b);
+}
+
+.paralax{
+    position: relative;
+    width: 100%;
+    height: 200vh;
+    padding: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.paralax::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100px;
+    background: linear-gradient(to top, #c4c2c3, transparent);
+    z-index: 1000;
+}
+.paralax img{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#text{
+    position: absolute;
+    font-size: 4.8em;
+    color: white;
+    letter-spacing: 2px;
+    text-align: center;
+    text-shadow: 3px 3px 10px grey;
+    bottom: -100px;
+}
+
+.paralax img#meteorid{
+    z-index: 100;
+}
+
+#button{
+    position: absolute;
+    font-size: 1em;
+    color: black;
+    background-color: white;
+    padding: 10px 50px;
+    border-radius: 20px;
+    text-decoration: none;
+    transform: translateY(100px);
+    bottom: -100px;
+}
+
+.description{
+    position: relative;
+    padding: 10em;
+    background-color: #c4c2c3;
+
+}
+
+.description p{
+    font-size: 1.1em;
+}
+
+/* ============================================================
+   museum.css — HANYA untuk section museum tambahan
+   Tidak menyentuh apapun dari style.css original
+============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&display=swap');
+
+/* ── Jembatan narasi (abu ke gelap) ── */
+.museum-bridge {
+    position: relative;
+    background: #c4c2c3; /* sama dengan .description supaya nyambung */
+    padding-bottom: 0;
+    overflow: hidden;
+}
+
+.bridge-fade {
+    height: 120px;
+    background: linear-gradient(to bottom, #c4c2c3, #0d0d1a);
+}
+
+.bridge-text {
+    background: #0d0d1a;
+    text-align: center;
+    padding: 40px 20px 60px;
+    font-family: 'Space Mono', monospace;
+}
+
+.bridge-signal {
+    display: block;
+    font-size: 1.5rem;
+    letter-spacing: 8px;
+    color: rgba(79, 195, 247, 0.6);
+    margin-bottom: 20px;
+    animation: blink 1.5s ease-in-out infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+.bridge-text p {
+    color: rgba(220, 220, 255, 0.7);
+    font-size: 1rem;
+    line-height: 2;
+    letter-spacing: 1px;
+}
+
+.bridge-coords {
+    font-size: 0.65rem !important;
+    letter-spacing: 3px !important;
+    color: rgba(79, 195, 247, 0.5) !important;
+    margin-top: 12px;
+}
+
+/* ── Pembungkus seluruh museum ── */
+.museum-wrap {
+    background: #0d0d1a;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Grid background a la tron */
+.museum-wrap::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(79,195,247,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(79,195,247,0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ── Entrance ── */
+.museum-entrance {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 80px 20px 60px;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.entrance-scanline {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(79,195,247,0.8), transparent);
+    animation: scanSlide 3s linear infinite;
+}
+
+@keyframes scanSlide {
+    from { transform: translateY(0); opacity: 0.8; }
+    to   { transform: translateY(300px); opacity: 0; }
+}
+
+.entrance-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 5px;
+    color: rgba(0, 229, 204, 0.7);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.entrance-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 900;
+    background: linear-gradient(135deg, #4fc3f7, #9c6bff, #ff6bb5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+    letter-spacing: 2px;
+}
+
+.entrance-sub {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: rgba(220,220,255,0.6);
+    line-height: 2;
+    margin-bottom: 40px;
+}
+
+/* Pintu museum */
+.entrance-door {
+    position: relative;
+    width: 260px;
+    height: 140px;
+    margin: 0 auto 24px;
+    display: flex;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid rgba(79,195,247,0.2);
+}
+
+.door-panel {
+    flex: 1;
+    background: linear-gradient(135deg, #0f0f2a, #1a1a3a);
+    transition: transform 1.6s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+.door-panel::after {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(79,195,247,0.1);
+    border-radius: 2px;
+}
+
+.door-left  { transform-origin: left center;  border-right: 1px solid rgba(79,195,247,0.2); }
+.door-right { transform-origin: right center; }
+
+.door-status {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 3px;
+    color: rgba(79,195,247,0.7);
+    white-space: nowrap;
+    z-index: 2;
+}
+
+/* State terbuka */
+.entrance-door.open .door-left {
+    transform: perspective(400px) rotateY(-82deg);
+}
+.entrance-door.open .door-right {
+    transform: perspective(400px) rotateY(82deg);
+}
+
+.entrance-note {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: rgba(156,107,255,0.6);
+    letter-spacing: 0.5px;
+    line-height: 1.7;
+    background: rgba(156,107,255,0.05);
+    border: 1px solid rgba(156,107,255,0.15);
+    border-radius: 8px;
+    padding: 12px 20px;
+    display: inline-block;
+    max-width: 500px;
+}
+
+/* ── Hall exhibit ── */
+.museum-hall {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 20px 24px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+/* ── Tiap exhibit ── */
+.exhibit {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 28px;
+    align-items: start;
+    background: rgba(15,15,40,0.8);
+    border: 1px solid rgba(79,195,247,0.15);
+    border-radius: 12px;
+    padding: 32px;
+    position: relative;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease, border-color 0.3s;
+    overflow: hidden;
+}
+
+.exhibit::before {
+    content: attr(data-label);
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 3px;
+    color: rgba(79,195,247,0.4);
+    text-transform: uppercase;
+}
+
+.exhibit::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(79,195,247,0.4), transparent);
+}
+
+.exhibit.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.exhibit:hover {
+    border-color: rgba(79,195,247,0.35);
+    box-shadow: 0 0 30px rgba(79,195,247,0.06);
+}
+
+/* Kanan-kiri alternating */
+.exhibit-alt {
+    border-color: rgba(156,107,255,0.15);
+}
+
+.exhibit-alt::after {
+    background: linear-gradient(90deg, transparent, rgba(156,107,255,0.4), transparent);
+}
+
+.exhibit-alt:hover {
+    border-color: rgba(156,107,255,0.35);
+    box-shadow: 0 0 30px rgba(156,107,255,0.06);
+}
+
+/* Icon bulat hologram */
+.ex-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 1px solid rgba(79,195,247,0.25);
+    background: radial-gradient(circle, rgba(79,195,247,0.08) 0%, transparent 70%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    flex-shrink: 0;
+    position: relative;
+    animation: iconPulse 4s ease-in-out infinite;
+}
+
+.exhibit-alt .ex-icon {
+    border-color: rgba(156,107,255,0.25);
+    background: radial-gradient(circle, rgba(156,107,255,0.08) 0%, transparent 70%);
+}
+
+@keyframes iconPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(79,195,247,0.15); }
+    50% { box-shadow: 0 0 0 8px rgba(79,195,247,0); }
+}
+
+/* Konten teks */
+.ex-body h3 {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(0.95rem, 2vw, 1.2rem);
+    font-weight: 700;
+    color: #e8e8ff;
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+}
+
+.ex-body p {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: rgba(220,220,255,0.65);
+    margin-bottom: 12px;
+}
+
+.ex-body em {
+    color: #ffd580;
+    font-style: italic;
+}
+
+.ex-note {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    line-height: 1.6;
+    color: rgba(156,107,255,0.75);
+    background: rgba(156,107,255,0.05);
+    border-left: 2px solid rgba(156,107,255,0.35);
+    padding: 10px 14px;
+    border-radius: 0 6px 6px 0;
+    margin-top: 4px;
+}
+
+/* ── Exhibit klimaks ── */
+.exhibit-climax {
+    border-color: rgba(255,213,128,0.2) !important;
+    background: linear-gradient(135deg, rgba(10,9,24,0.95), rgba(19,10,32,0.95));
+    grid-template-columns: 100px 1fr;
+}
+
+.exhibit-climax::after {
+    background: linear-gradient(90deg, transparent, rgba(255,213,128,0.5), transparent) !important;
+}
+
+.exhibit-climax:hover {
+    border-color: rgba(255,213,128,0.4) !important;
+    box-shadow: 0 0 40px rgba(255,213,128,0.07) !important;
+}
+
+.climax-icon {
+    width: 88px !important;
+    height: 88px !important;
+    font-size: 2.5rem !important;
+    border-color: rgba(255,213,128,0.3) !important;
+    background: radial-gradient(circle, rgba(255,213,128,0.08) 0%, transparent 70%) !important;
+    animation: goldPulse 3s ease-in-out infinite !important;
+}
+
+@keyframes goldPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255,213,128,0.2); }
+    50% { box-shadow: 0 0 0 12px rgba(255,213,128,0); }
+}
+
+.climax-intro {
+    font-family: 'Space Mono', monospace !important;
+    font-size: 0.8rem !important;
+    color: rgba(220,220,255,0.5) !important;
+    letter-spacing: 0.5px;
+    line-height: 1.9 !important;
+    margin-bottom: 16px !important;
+}
+
+.climax-box {
+    margin-top: 20px;
+    padding: 22px 24px;
+    background: rgba(255,213,128,0.04);
+    border: 1px solid rgba(255,213,128,0.18);
+    border-radius: 8px;
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.05rem;
+    line-height: 2;
+    color: rgba(255,213,128,0.85);
+}
+
+.climax-box strong {
+    color: #ffd580;
+    font-size: 1.1rem;
+}
+
+/* ── Ending ── */
+.museum-ending {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 60px 24px 100px;
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+.ending-stamp {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 5px;
+    color: rgba(0,229,204,0.7);
+    border: 1px solid rgba(0,229,204,0.25);
+    padding: 6px 16px;
+    border-radius: 4px;
+    margin-bottom: 28px;
+    transform: rotate(-1deg);
+}
+
+.museum-ending h2 {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 900;
+    color: #e8e8ff;
+    margin-bottom: 16px;
+}
+
+.museum-ending > p {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.1rem;
+    color: rgba(220,220,255,0.55);
+    line-height: 1.8;
+    margin-bottom: 40px;
+}
+
+.ending-card {
+    background: rgba(15,15,40,0.8);
+    border: 1px solid rgba(255,107,181,0.2);
+    border-radius: 12px;
+    padding: 36px 32px;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+    text-align: left;
+}
+
+.ending-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,107,181,0.6), transparent);
+}
+
+.ending-from {
+    display: block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 3px;
+    color: rgba(255,107,181,0.6);
+    margin-bottom: 18px;
+    text-transform: uppercase;
+}
+
+.ending-quote {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    color: #e8e8ff;
+    line-height: 1.85;
+    margin-bottom: 18px;
+}
+
+.ending-sig {
+    display: block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    color: rgba(220,220,255,0.35);
+    letter-spacing: 0.5px;
+    line-height: 1.7;
+}
+
+.ending-back {
+    background: transparent;
+    border: 1px solid rgba(156,107,255,0.35);
+    color: rgba(156,107,255,0.8);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    padding: 12px 28px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.ending-back:hover {
+    background: rgba(156,107,255,0.1);
+    box-shadow: 0 0 20px rgba(156,107,255,0.2);
+    color: #9c6bff;
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+    .exhibit {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .exhibit-climax {
+        grid-template-columns: 1fr;
+    }
+    .ex-icon {
+        margin: 0 auto;
+    }
+    .exhibit::before {
+        position: static;
+        display: block;
+        margin-bottom: 8px;
+        font-size: 0.5rem;
+    }
+}

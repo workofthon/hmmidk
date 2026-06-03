@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paralax Effect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   <audio controls loop style="
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 9999;
+        border-radius: 20px;
+        background: rgba(105, 110, 255, 0.5);
+        box-shadow: 0 0 10px rgba(105, 110, 255, 0.5);
+        backdrop-filter: blur(5px);
+    ">
+        <source src="lagu.mp3" type="audio/mpeg">
+        Browser kamu tidak mendukung pemutar audio.
+    </audio>
+
+    <div class="paralax">
+        <img src="stars.png" id="stars">
+        <img src="meteorid.png" id="meteorid">
+        <img src="rocket.png" id="rocket">
+        <h1 id="text">Message for Bu Bos<br>from the universe!</h1>
+        <button id="button">scroll down ↓</button>
+    </div>
+
+    <div class="description">
+        <h2>Hello there!</h2><br>
+        <p>
+          after i read ur long text i decide to make this for you because i'm not good with word to return your text. yknow it means so much to me, thankyou.
+          sometimes i still find it funny that we met in this random rp world, but somehow  u became one of the people i talk to the most and trust the most. 
+          <br>so i guess this little website is my awkward way of saying:
+        <br>makasih udah ga ilfeel,
+        <br>makasih udah terbuka ke saya,
+        <br>makasih udah peduli,
+        <br>dan makasih for being my friend.
+
+        <br><br> it's not much but, siap siap untuk eksplorasi yang akan datang.
+        </p>
+
+        <div class="gif-container">
+            <img src="cute.gif" alt="cute gif" class="cute-gif">
+            <img src="cute1.gif" alt="cute gif" class="cute-gif">
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         TAMBAHAN: TRANSISI + MUSEUM SECTION
+         (kode original di atas tidak diubah sama sekali)
+    ════════════════════════════════════════════════════════ -->
+
+    <!-- Jembatan narasi: fade dari description ke gelap -->
+    <div class="museum-bridge">
+        <div class="bridge-fade"></div>
+        <div class="bridge-text">
+            <span class="bridge-signal">· · ·</span>
+            <p>WAITTTT—</p>
+            <p>ada sinyal yang tertangkap dari suatu tempat.</p>
+            <p class="bridge-coords">koordinat: tidak diketahui &nbsp;|&nbsp; jarak: sangat jauh &nbsp;|&nbsp; tujuan: Jinji</p>
+        </div>
+    </div>
+
+    <!-- MUSEUM SECTION -->
+    <div class="museum-wrap">
+
+        <!-- Pintu masuk -->
+        <div class="museum-entrance">
+            <div class="entrance-scanline"></div>
+            <p class="entrance-label">GALACTIC ARCHIVE · UNIT 001</p>
+            <h2 class="entrance-title">Museum of Planet Bu Bos</h2>
+            <p class="entrance-sub">
+                ga ada di Google Maps.<br>
+                ga terdaftar di NASA.<br>
+                tapi roketmu tiba di sini juga.
+            </p>
+            <div class="entrance-door" id="museumDoor">
+                <div class="door-panel door-left"></div>
+                <div class="door-panel door-right"></div>
+                <span class="door-status">MEMBUKA...</span>
+            </div>
+            <p class="entrance-note">⚠ Museum ini mengandung fakta receh dan hal-hal kecil yang mungkin sedikit cringe.</p>
+        </div>
+
+        <!-- Hall exhibit -->
+        <div class="museum-hall">
+
+            <!-- EXHIBIT 01 -->
+            <div class="exhibit" data-label="EXHIBIT 01 · ASAL USUL">
+                <div class="ex-icon">🌱</div>
+                <div class="ex-body">
+                    <h3>The Bu Bos Origin Story</h3>
+                    <p>Di suatu titik, alam semesta memutuskan untuk mengirimkan seseorang yang akan bikin suasana lebih hangat tanpa harus berusaha keras. Keputusan yang, secara objektif, sangat bagus.</p>
+                    <div class="ex-note">📋 <b>FAKTA ARSIP:</b> Panggilan "Bu Bos" tidak sengaja tercipta dari asbun saya tentang merampok bank. tapi justru itu yang bikin paling berkesan, kan?</div>
+                </div>
+            </div>
+
+            <!-- EXHIBIT 02 -->
+            <div class="exhibit exhibit-alt" data-label="EXHIBIT 02 · EKSPRESI">
+                <div class="ex-icon">😂</div>
+                <div class="ex-body">
+                    <h3>The Laugh Archive</h3>
+                    <p>Para ilmuwan galaktik telah mendokumentasikan ribuan jenis tawa. Tawa Bu bos masuk kategori langka: <em>menular bahkan hanya melalui teks sederhana.</em> Belum ada penjelasan ilmiah. Kami cukup menerimanya.</p>
+                    <div class="ex-note">📋 <b>CATATAN LAB:</b> Subjek sering tertawa duluan sebelum punch line. Ini bukan bug. Ini fitur.</div>
+                </div>
+            </div>
+
+            <!-- EXHIBIT 03 -->
+            <div class="exhibit" data-label="EXHIBIT 03 · KEKUATAN TERSEMBUNYI">
+                <div class="ex-icon">⚡</div>
+                <div class="ex-body">
+                    <h3>The Competence Vault</h3>
+                    <p>Bu bos punya kemampuan misterius: terlihat santai padahal sedang mengerjakan banyak hal. Ini membingungkan para pengamat, tapi hasilnya selalu beres. Entah karena skillful, atau karena alam semesta memang suka padanya.</p>
+                    <div class="ex-note">📋 <b>DATA SENSOR:</b> Tingkat "keliatan gak usaha tapi hasilnya bagus" = 94.7%. Sangat tidak normal. Sangat mengagumkan.</div>
+                </div>
+            </div>
+
+            <!-- EXHIBIT 04 -->
+            <div class="exhibit exhibit-alt" data-label="EXHIBIT 04 · DETAIL">
+                <div class="ex-icon">🔍</div>
+                <div class="ex-body">
+                    <h3>The Little Things Display</h3>
+                    <p>Cara Bu bos merespons sesuatu yang lucu. Cara dia serius saat hal penting. Cara dia peduli tanpa drama. Bukan hal besar yang berlebihan — tapi detail sederhana seperti ini yang paling susah dilupakan.</p>
+                    <div class="ex-note">📋 <b>OBSERVASI #47:</b> Bu bos adalah tipe yang diam-diam bikin hari orang lain lebih baik. Tipe yang paling sulit dilupakan. lol 😹</div>
+                </div>
+            </div>
+
+            <!-- EXHIBIT 05 -->
+            <div class="exhibit" data-label="EXHIBIT 05 · PERTUMBUHAN">
+                <div class="ex-icon">📈</div>
+                <div class="ex-body">
+                    <h3>The Growth Chronicle</h3>
+                    <p>Pertumbuhan Bu bos kalau di-plot sebagai grafik, bukan garis lurus ke atas. Lebih seperti sinyal radio — ada naik turunnya, ada noise-nya — tapi trendline-nya jelas menanjak. Dan setiap "turun" selalu diikuti "naik" yang lebih tinggi.</p>
+                    <div class="ex-note">📋 <b>PROYEKSI:</b> Berdasarkan data yang ada, masa depan terlihat sangat cerah. Bahkan agak menyilaukan.</div>
+                </div>
+            </div>
+
+            <!-- EXHIBIT 06 -->
+            <div class="exhibit exhibit-alt" data-label="EXHIBIT 06 · DAMPAK">
+                <div class="ex-icon">🌊</div>
+                <div class="ex-body">
+                    <h3>The Ripple Effect Room</h3>
+                    <p>Setiap orang punya efek riak — seberapa jauh keberadaan mereka berdampak ke orang lain. Bu bos punya efek riak yang lebih lebar dari yang dia sadari. Bukan kesan yang besar-besar. Tapi yang awet.</p>
+                    <div class="ex-note">📋 <b>RADIUS DAMPAK:</b> Lebih dari yang terdeteksi sensor. Unit: "orang yang diam diam menghanyutkan."</div>
+                </div>
+            </div>
+
+            <!-- EXHIBIT 07 — KLIMAKS -->
+            <div class="exhibit exhibit-climax" data-label="EXHIBIT 07 · TERKLASIFIKASI">
+                <div class="ex-icon climax-icon">💌</div>
+                <div class="ex-body">
+                    <h3>The Most Important Exhibit</h3>
+                    <p class="climax-intro">Museum ini tidak dibangun karena ada acara khusus. Tidak ada ultah, tidak ada momen dramatis.</p>
+                    <p>Dibangun karena ada seseorang yang suka memperhatikan hal-hal kecil tentangmu, dan suatu hari berpikir: <em>"kayaknya Bu bos harus tahu ini."</em></p>
+                    <p>Bahwa caramu jadi dirimu sendiri sudah cukup — bahkan lebih dari cukup. Bahwa kamu diperhatikan bukan karena harus, tapi karena kamu memang layak diperhatikan.</p>
+                    <div class="climax-box">
+                        Ini bukan website yang mewah.<br>
+                        Ini bukan hadiah yang besar.<br>
+                        Tapi ini dibuat dengan sungguh-sungguh.<br><br>
+                        Dan itu artinya: <strong>you're more important than u think.</strong>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /museum-hall -->
+
+        <!-- Ending -->
+        <div class="museum-ending">
+            <div class="ending-stamp">ARSIP SELESAI ✓</div>
+            <h2>Perjalanan Selesai.</h2>
+            <p>Roket Bu bos udah nunggu di luar. Bintang-bintang udah tahu jalannya pulang.</p>
+            <div class="ending-card">
+                <span class="ending-from">dari: seseorang yang bersyukur menemukanmu</span>
+                <p class="ending-quote">
+                    "always remember KAMU BERHARGA, UR PRECIOUS, TU ES PRÉCIEUX, ERES PRECIOSO, DU BIST WERTVOLL, SEI PREZIOSO, あなたは貴重です、你是珍贵的, <br>당신은 소중합니다."
+                    
+                </p>
+                <span class="ending-sig">— Museum Antariksa Bu bos, suatu sudut galaksi yang tidak ada di peta</span>
+            </div>
+            <button class="ending-back" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ kembali ke luar angkasa</button>
+        </div>
+
+    </div><!-- /museum-wrap -->
+
+
+    <script src="script.js"></script>
+    <script src="museum.js"></script>
+
+    <style>
+        .gif-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .cute-gif {
+            width: 120px;
+            height: auto;
+            border-radius: 10px;
+            margin: 0 10px;
+        }
+        #button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #fff;
+            color: #49495a;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+             z-index: 9999;
+        }
+        #button:hover {
+            background-color: #3448bc;
+            color: white;
+        }
+    </style>
+</body>
+</html>
